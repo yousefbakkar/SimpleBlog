@@ -1,0 +1,36 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.home, name='home'),
+
+    path(
+        'post/<int:id>/',
+        views.post_details,
+        name='post_details'
+    ),
+
+    path(
+        'register/',
+        views.register,
+        name='register'
+    ),
+
+    path(
+        'login/',
+        views.login_view,
+        name='login'
+    ),
+
+    path(
+        'logout/',
+        views.logout_view,
+        name='logout'
+    ),
+
+    path(
+        'add-post/',
+        views.add_post,
+        name='add_post'
+    ),
+]

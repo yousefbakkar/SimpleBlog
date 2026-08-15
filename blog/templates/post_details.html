@@ -1,0 +1,270 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ post.title }} | SimpleBlog</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="/" class="logo">
+                Simple<span>Blog</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="/">
+                    Home
+                </a>
+
+                {% if user.is_authenticated %}
+
+                <a href="/add-post/">
+                    Add Post
+                </a>
+
+                <a href="/logout/" class="nav-button">
+                    Logout
+                </a>
+
+                {% else %}
+
+                <a href="/login/">
+                    Login
+                </a>
+
+                <a href="/register/" class="nav-button">
+                    Register
+                </a>
+
+                {% endif %}
+
+            </nav>
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         POST DETAILS
+    ========================== -->
+
+    <main>
+
+        <section class="post-details-section">
+
+            <div class="container">
+
+                <a href="/" class="back-link">
+                    ← Back to Posts
+                </a>
+
+
+                <article class="post-details-card">
+
+                    <div class="post-details-header">
+
+                        <p class="post-details-label">
+                            BLOG POST
+                        </p>
+
+                        <h1>
+                            {{ post.title }}
+                        </h1>
+
+                        <div class="post-author">
+                            Written by
+                            <strong>{{ post.user.username }}</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="post-body">
+
+                        <p>
+                            {{ post.body }}
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <!-- =========================
+                     COMMENTS
+                ========================== -->
+
+                <section class="comments-section">
+
+                    <div class="comments-header">
+
+                        <div>
+
+                            <p class="section-label">
+                                DISCUSSION
+                            </p>
+
+                            <h2>
+                                Comments
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="comments-list">
+
+                        {% for c in post.comments.all %}
+
+                        <article class="comment-card">
+
+                            <div class="comment-header">
+
+                                <div class="comment-avatar">
+                                    {{ c.user.username|first|upper }}
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                        {{ c.user.username }}
+                                    </strong>
+
+                                    <p>
+                                        Comment
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+
+                            <p class="comment-body">
+                                {{ c.body }}
+                            </p>
+
+                        </article>
+
+                        {% empty %}
+
+                        <div class="empty-comments">
+
+                            <h3>
+                                No comments yet
+                            </h3>
+
+                            <p>
+                                Be the first person to join the discussion.
+                            </p>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- =========================
+                         ADD COMMENT
+                    ========================== -->
+
+                    <div class="comment-form-card">
+
+                        <div class="comment-form-header">
+
+                            <p class="section-label">
+                                JOIN THE DISCUSSION
+                            </p>
+
+                            <h2>
+                                Add a Comment
+                            </h2>
+
+                        </div>
+
+
+                        <form method="POST" class="comment-form">
+
+                            {% csrf_token %}
+
+                            <label for="comment">
+                                Your Comment
+                            </label>
+
+                            <textarea id="comment" name="body" rows="6" placeholder="Write your thoughts..."
+                                required></textarea>
+
+                            <button type="submit" class="primary-button">
+                                Add Comment →
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <a href="/" class="logo">
+                    Simple<span>Blog</span>
+                </a>
+
+                <p>
+                    Write. Share. Connect.
+                </p>
+
+            </div>
+
+            <p class="copyright">
+                © 2026 SimpleBlog. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>

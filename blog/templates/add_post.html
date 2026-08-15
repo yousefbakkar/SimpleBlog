@@ -1,0 +1,201 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Post | SimpleBlog</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="auth-page">
+
+    <!-- =========================
+         NAVBAR
+    ========================== -->
+
+    <header class="navbar">
+
+        <div class="container nav-container">
+
+            <a href="/" class="logo">
+                Simple<span>Blog</span>
+            </a>
+
+            <nav class="nav-links">
+
+                <a href="/">
+                    Home
+                </a>
+
+                {% if user.is_authenticated %}
+
+                <a href="/add-post/" class="active">
+                    Add Post
+                </a>
+
+                <a href="/logout/" class="nav-button">
+                    Logout
+                </a>
+
+                {% else %}
+
+                <a href="/login/">
+                    Login
+                </a>
+
+                <a href="/register/" class="nav-button">
+                    Register
+                </a>
+
+                {% endif %}
+
+            </nav>
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         CREATE POST
+    ========================== -->
+
+    <main class="auth-main">
+
+        <section class="create-post-section">
+
+            <div class="create-post-card">
+
+                <div class="create-post-header">
+
+                    <p class="auth-label">
+                        SHARE YOUR IDEAS
+                    </p>
+
+                    <h1>
+                        Create New Post
+                    </h1>
+
+                    <p>
+                        Write something interesting and share it with the SimpleBlog community.
+                    </p>
+
+                </div>
+
+
+                <form method="POST" class="post-form" id="postForm">
+
+                    {% csrf_token %}
+
+
+                    <!-- TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="postTitle">
+                            Title
+                        </label>
+
+                        <input type="text" id="postTitle" name="title" placeholder="Enter your post title"
+                            maxlength="150" required>
+
+                        <div class="field-info">
+                            <span>
+                                Give your post a clear title.
+                            </span>
+
+                            <span id="titleCounter">
+                                0 / 150
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- BODY -->
+
+                    <div class="form-group">
+
+                        <label for="postBody">
+                            Content
+                        </label>
+
+                        <textarea id="postBody" name="body" rows="12" maxlength="5000"
+                            placeholder="Write your thoughts..." required></textarea>
+
+                        <div class="field-info">
+
+                            <span>
+                                Share your thoughts with the community.
+                            </span>
+
+                            <span id="bodyCounter">
+                                0 / 5000
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SUBMIT -->
+
+                    <button type="submit" class="auth-button" id="publishButton">
+
+                        Publish Post →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <div>
+
+                <a href="/" class="logo">
+                    Simple<span>Blog</span>
+                </a>
+
+                <p>
+                    Write. Share. Connect.
+                </p>
+
+            </div>
+
+            <p class="copyright">
+                © 2026 SimpleBlog. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+
+</html>
